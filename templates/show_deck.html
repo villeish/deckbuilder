@@ -3,80 +3,93 @@
 {% block title %}{{ deck.name }}{% endblock %}
 
 {% block content %}
-<h2>{{ deck.name }}</h2>
 
-{% if session.user_id == deck.user_id %}
-<p>
-  <a href="/edit_deck/{{ deck.id }}">Edit deck description</a>
-  <a href="/remove_deck/{{ deck.id }}">Delete deck</a>
-  <a href="/edit_cards/{{ deck.id }}">Manage cards</a>
-</p>
-{% endif %}
+<div class="deck-header">
+  <h2>{{ deck.name }}</h2>
 
-<p>{{ deck.description }}</p>
-
-<ul>
-  <li>Created by: <a href="/user/{{ deck.user_id }}">{{ deck.username }}</a></li>
-</ul>
-
-<p>
-  <strong>Tags:</strong>
-  {% for tag in tags %}
-    {{ tag.name }}{% if not loop.last %}, {% endif %}
-  {% endfor %}
-</p>
-
-<h3>Cards</h3>
-<ul>
-  {% for card in cards %}
-  <li>
-    {{ card.card_name }} ({{ card.quantity }} copies)
-  </li>
-  {% endfor %}
-</ul>
-
-<h3>Comments</h3>
-
-{% if comments %}
-<ul>
-  {% for comment in comments %}
-<li>
-  <p>{{ comment.content }}</p>
-  <small>
-    By <a href="/user/{{ comment.user_id }}">{{ comment.username }}</a>
-    on {{ comment.sent_at }}
-  </small>
-
-  {% if session.user_id == comment.user_id %}
-  <form action="/remove_comment" method="post">
-    <input type="hidden" name="comment_id" value="{{ comment.id }}" />
-    <input type="hidden" name="deck_id" value="{{ deck.id }}" />
-    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
-    <input type="submit" value="Delete comment" />
-  </form>
+  {% if session.user_id == deck.user_id %}
+    <div class="deck-actions">
+      <a href="/edit_deck/{{ deck.id }}">Edit description</a>
+      <a href="/remove_deck/{{ deck.id }}">Delete deck</a>
+      <a href="/edit_cards/{{ deck.id }}">Manage cards</a>
+    </div>
   {% endif %}
-</li>
-{% endfor %}
-</ul>
-{% else %}
-<p>No comments yet.</p>
-{% endif %}
 
-{% if session.user_id %}
-<h3>Write a comment</h3>
+  <p class="deck-description">{{ deck.description }}</p>
 
-<form action="/add_comment" method="post">
-  <p>
-    <label for="content">Your comment:</label> <br />
-    <textarea name="content" id="content" rows="4" cols="60">{{ comment_content }}</textarea>
+  <p class="deck-creator">
+    Created by:
+    <a href="/user/{{ deck.user_id }}">{{ deck.username }}</a>
   </p>
 
-  <input type="hidden" name="deck_id" value="{{ deck.id }}" />
-  <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+  <div class="deck-tags">
+    {% for tag in tags %}
+      <span class="tag">{{ tag.name }}</span>
+    {% endfor %}
+  </div>
+</div>
 
-  <input type="submit" value="Post comment" />
-</form>
-{% else %}
-<p><a href="/login">Log in</a> to write a comment.</p>
-{% endif %}
+<section class="deck-section">
+  <h3>Cards</h3>
+
+  {% if cards %}
+    <ul class="card-list">
+      {% for card in cards %}
+        <li>
+          <span>{{ card.card_name }}</span>
+          <span class="card-quantity">{{ card.quantity }} copies</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>This deck doesn't contain any cards yet.</p>
+  {% endif %}
+</section>
+
+<section class="deck-section">
+  <h3>Comments</h3>
+
+  {% if comments %}
+    <div class="comment-list">
+      {% for comment in comments %}
+        <article class="comment">
+          <p>{{ comment.content }}</p>
+
+          <small>
+            By <a href="/user/{{ comment.user_id }}">{{ comment.username }}</a>
+            on {{ comment.sent_at }}
+          </small>
+
+          {% if session.user_id == comment.user_id %}
+            <form action="/remove_comment" method="post">
+              <input type="hidden" name="comment_id" value="{{ comment.id }}" />
+              <input type="hidden" name="deck_id" value="{{ deck.id }}" />
+              <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+              <input type="submit" value="Delete comment" />
+            </form>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No comments yet.</p>
+  {% endif %}
+
+  {% if session.user_id %}
+    <h3>Write a comment</h3>
+
+    <form action="/add_comment" method="post" class="comment-form">
+      <label for="content">Your comment:</label>
+      <textarea name="content" id="content" rows="4">{{ comment_content }}</textarea>
+
+      <input type="hidden" name="deck_id" value="{{ deck.id }}" />
+      <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+
+      <input type="submit" value="Post comment" />
+    </form>
+  {% else %}
+    <p><a href="/login">Log in</a> to write a comment.</p>
+  {% endif %}
+</section>
+
 {% endblock %}

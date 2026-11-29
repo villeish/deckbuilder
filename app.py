@@ -28,7 +28,7 @@ def check_csrf():
 @app.route("/<int:page>")
 def index(page=1):
     """Display a list of decks."""
-    page_size = 10
+    page_size = 12
     deck_count = decks.deck_count()
     page_count = math.ceil(deck_count / page_size)
     page_count = max(page_count, 1)
@@ -65,7 +65,7 @@ def show_user(user_id):
 @app.route("/search/<int:page>")
 def search(page=1):
     """Search decks by name, description and tags."""
-    page_size = 10
+    page_size = 12
     query = request.args.get("query", "")
     tag_ids = request.args.getlist("tags")
 

@@ -11,34 +11,51 @@
   <p>Log in or register to create your own decks.</p>
 {% endif %}
 
-<form action="/search" method="get">
-  <p>
-    <label for="query">Search decks:</label> <br />
-    <input type="text" name="query" id="query"
-       value="{{ request.args.get('query', '') }}" />
-    <input type="submit" value="Search" />
-  </p>
-  <p>
-    <strong>Filter by tags:</strong><br />
-    {% for tag in all_tags %}
-      <input type="checkbox" name="tags"
-            value="{{ tag.id }}" id="tag{{ tag.id }}"
-            {% if tag.id|string in request.args.getlist('tags') %}
-              checked
-            {% endif %} />
-      <label for="tag{{ tag.id }}">{{ tag.name }}</label><br />
-    {% endfor %}
-  </p>
-</form>
+<div class="search-panel">
+  <form action="/search" method="get">
+    <label for="query">Search decks:</label>
 
-{% for deck in decks %}
-<div class="deck">
-  <a href="/deck/{{ deck.id }}">{{ deck.name }}</a> <br />
-  Created by:
-  <a href="/user/{{ deck.user_id }}">{{ deck.username }}</a> <br />
-  {{ deck.description }}
+    <div class="search-controls">
+      <input type="text" name="query" id="query"
+             value="{{ request.args.get('query', '') }}" />
+      <input type="submit" value="Search" />
+    </div>
+
+    <div class="tag-filters">
+      <strong>Filter by tags:</strong>
+
+      <div class="tag-options">
+        {% for tag in all_tags %}
+          <label for="tag{{ tag.id }}">
+            <input type="checkbox" name="tags"
+                   value="{{ tag.id }}" id="tag{{ tag.id }}"
+                   {% if tag.id|string in request.args.getlist('tags') %}
+                     checked
+                   {% endif %} />
+            {{ tag.name }}
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+  </form>
 </div>
-{% endfor %}
+
+<div class="deck-list">
+  {% for deck in decks %}
+    <div class="deck">
+      <h3>
+        <a href="/deck/{{ deck.id }}">{{ deck.name }}</a>
+      </h3>
+
+      <p class="deck-creator">
+        Created by:
+        <a href="/user/{{ deck.user_id }}">{{ deck.username }}</a>
+      </p>
+
+      <p class="deck-description">{{ deck.description }}</p>
+    </div>
+  {% endfor %}
+</div>
 
 {% if page_count > 1 %}
     <div class="pagination">

@@ -1,0 +1,402 @@
+/* General styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #191919;
+    color: #e8e2d5;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Header */
+
+header {
+    background-color: #292929;
+    padding: 20px 5%;
+    border-bottom: 1px solid #514638;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 2rem;
+}
+
+header h1 a {
+    color: #e8e2d5;
+    text-decoration: none;
+}
+
+.user-info {
+    color: #bdb5a6;
+    margin: 5px 0 15px;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: #c6a45a;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #e4c77e;
+}
+
+nav form {
+    margin: 0;
+}
+
+/* Main content */
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+/* Links */
+
+a {
+    color: #c6a45a;
+}
+
+a:hover {
+    color: #e4c77e;
+}
+
+/* Flash messages */
+
+.info {
+    background-color: #332d21;
+    border: 1px solid #806b3f;
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+/* Headings */
+
+h2, h3 {
+    color: #eee5d2;
+}
+
+/* Buttons */
+
+button {
+    background-color: #806b3f;
+    color: #f5eedf;
+    border: 1px solid #a88b50;
+    border-radius: 5px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #a08449;
+}
+
+/* Form controls */
+
+input:not([type="checkbox"]),
+textarea,
+select {
+    background-color: #292929;
+    color: #e8e2d5;
+    border: 1px solid #66583f;
+    border-radius: 5px;
+    padding: 9px 10px;
+    font: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #c6a45a;
+    outline-offset: 2px;
+}
+
+/* Checkboxes */
+
+input[type="checkbox"] {
+    accent-color: #c6a45a;
+}
+
+/* Search panel */
+
+.search-panel {
+    background-color: #292929;
+    border: 1px solid #514638;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.search-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.search-controls input[type="text"] {
+    width: 300px;
+    max-width: 100%;
+}
+
+.search-controls input[type="submit"] {
+    background-color: #806b3f;
+    color: #f5eedf;
+    border: 1px solid #a88b50;
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.search-controls input[type="submit"]:hover {
+    background-color: #a08449;
+}
+
+/* Tag filters */
+
+.tag-filters {
+    margin-top: 20px;
+}
+
+.tag-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 8px;
+}
+
+.tag-options label {
+    cursor: pointer;
+}
+
+/* Deck listings */
+
+.deck-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.deck {
+    background-color: #292929;
+    border: 1px solid #514638;
+    border-radius: 8px;
+    padding: 18px;
+    transition: border-color 0.2s;
+}
+
+.deck:hover {
+    border-color: #a88b50;
+}
+
+.deck h3 {
+    margin: 0 0 8px;
+}
+
+.deck h3 a {
+    color: #e4c77e;
+    text-decoration: none;
+}
+
+.deck h3 a:hover {
+    color: #f5dfaa;
+}
+
+.deck-creator {
+    color: #bdb5a6;
+    font-size: 0.9rem;
+    margin: 0 0 10px;
+}
+
+.deck-description {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Pagination */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 30px 0;
+}
+
+.pagination a,
+.pagination strong {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid #66583f;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.pagination a {
+    color: #c6a45a;
+    background-color: #292929;
+}
+
+.pagination a:hover {
+    background-color: #403725;
+    border-color: #c6a45a;
+}
+
+.pagination strong {
+    background-color: #806b3f;
+    color: #ffffff;
+    border-color: #a88b50;
+}
+
+/* Deck header */
+
+.deck-header {
+    background-color: #292929;
+    border: 1px solid #514638;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.deck-header h2 {
+    margin-top: 0;
+    color: #e4c77e;
+}
+
+.deck-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.deck-actions a {
+    background-color: #403725;
+    border: 1px solid #806b3f;
+    border-radius: 5px;
+    padding: 6px 12px;
+    text-decoration: none;
+}
+
+.deck-actions a:hover {
+    background-color: #51452e;
+}
+
+.deck-creator {
+    color: #bdb5a6;
+}
+
+/* Tags */
+
+.deck-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.tag {
+    background-color: #403725;
+    color: #e4c77e;
+    border: 1px solid #806b3f;
+    border-radius: 20px;
+    padding: 3px 11px;
+    font-size: 0.85rem;
+}
+
+/* Deck sections */
+
+.deck-section {
+    background-color: #292929;
+    border: 1px solid #514638;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.deck-section h3 {
+    margin-top: 0;
+}
+
+/* Card list */
+
+.card-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.card-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #514638;
+}
+
+.card-list li:last-child {
+    border-bottom: none;
+}
+
+.card-quantity {
+    color: #c6a45a;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+/* Comments */
+
+.comment {
+    background-color: #222222;
+    border: 1px solid #514638;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.comment p {
+    margin-top: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment small {
+    color: #bdb5a6;
+}
+
+.comment form {
+    margin-top: 12px;
+}
+
+/* Comment form */
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.comment-form textarea {
+    width: 100%;
+    max-width: 600px;
+    resize: vertical;
+}
