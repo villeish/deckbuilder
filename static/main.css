@@ -17,7 +17,15 @@ body {
 header {
     background-color: #292929;
     padding: 20px 5%;
-    border-bottom: 1px solid #514638;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(
+        to right,
+        #E8D9A9,
+        #5796D1,
+        #9875B5,
+        #C75B4B,
+        #639B69
+    ) 1;
 }
 
 header h1 {
@@ -199,6 +207,26 @@ input[type="checkbox"] {
     border-radius: 8px;
     padding: 18px;
     transition: border-color 0.2s;
+}
+
+.deck:nth-child(5n + 1) {
+    border-left: 3px solid #E8D9A9;
+}
+
+.deck:nth-child(5n + 2) {
+    border-left: 3px solid #5796D1;
+}
+
+.deck:nth-child(5n + 3) {
+    border-left: 3px solid #9875B5;
+}
+
+.deck:nth-child(5n + 4) {
+    border-left: 3px solid #C75B4B;
+}
+
+.deck:nth-child(5n + 5) {
+    border-left: 3px solid #639B69;
 }
 
 .deck:hover {

@@ -1,29 +1,53 @@
-# deckbuilder
-- Sovelluksessa käyttäjä pystyy tallentamaan ja jakamaan magic the gathering-pakkojaan.
-- Käyttäjä pystyy lisäämään, muokkaamaan ja poistamaan pakkoja
-- Käyttäjä pystyy lisäämään pakkoihin kortteja ja luokitteluja
-- käyttäjä pystyy luomaan tunnuksen ja kirjautumaan sisään
-- käyttäjä näkee sovellukseen lisätyt pakat
-- käyttäjäsivu näyttää käyttäjän lisäämät pakat
-- käyttäjä pystyy etsimään pakkoja nimen tai luokittelun perusteella
-- käyttäjä pystyy valitsemaan esimerkiksi seuraavia luokitteluja: aggro, control, midrange
-- Pääasiallinen tietokohde on pakka ja toissijainen tietokohde on kommentit. 
+# Deckbuilder
 
-# Asennus
-Asenna flask-kirjasto:
+Deckbuilder on verkkosovellus, jossa käyttäjät voivat tallentaa, hallita ja jakaa *Magic: The Gathering* -pakkojaan.
 
-$ pip install flask
+## Ominaisuudet
 
-Luo ja alusta tietokanta:
+- Käyttäjä voi luoda tunnuksen ja kirjautua sisään.
+- Käyttäjä voi lisätä, muokata ja poistaa omia pakkojaan.
+- Käyttäjä voi lisätä pakkoihin kortteja sekä muokata ja poistaa niitä.
+- Käyttäjä voi lisätä pakkoihin ennalta määriteltyjä luokitteluja, kuten aggro, control ja midrange.
+- Käyttäjä voi selata kaikkia sovellukseen lisättyjä pakkoja ja etsiä niitä nimen tai luokittelun perusteella.
+- Käyttäjäsivu näyttää käyttäjän pakat ja pakkojen ja kommenttien määrän.
+- Käyttäjä voi kommentoida muiden käyttäjien pakkoja.
 
-$ sqlite3 database.db < schema.sql
+Sovelluksen pääasiallinen tietokohde on pakka ja toissijainen tietokohde kommentti.
 
-$ sqlite3 database.db < init.sql
+## Asennus
 
+Asenna Flask:
+
+```bash
+pip install flask
+```
+
+Alusta tietokanta projektin kansiossa:
+
+```bash
+python3 init_db.py
+```
 tai
 
-$ python3 init_db.py
+```bash
+sqlite3 database.db < schema.sql
+```
+```bash
+sqlite3 database.db < init.sql
+```
 
-# Testaus
+## Käynnistäminen
 
-Rekisteröi käyttäjä ja kirjaudu sisään. Kokeile luoda pakka, lisätä kortteja ja muokata niiden määrää tai etsiä ja poistaa pakkoja. Kokeile myös tehdä toinen käyttäjä ja katsoa toisen käyttäjän pakkoja.
+Käynnistä sovellus:
+
+```bash
+python3 -m flask --app app run
+```
+
+Avaa selaimessa osoite http://127.0.0.1:5000.
+
+## Testaus
+
+Rekisteröi käyttäjä ja kirjaudu sisään. Kokeile luoda pakka, muokata sen tietoja sekä lisätä, muokata ja poistaa kortteja. Kokeile myös lisätä pakalle luokitteluja ja etsiä pakkoja nimen tai luokittelun perusteella.
+
+Rekisteröi toinen käyttäjä ja kokeile tarkastella hänen pakkojaan ja käyttäjäsivuaan. Lisää kommentti toisen käyttäjän pakkaan ja kokeile poistaa oma kommenttisi.
