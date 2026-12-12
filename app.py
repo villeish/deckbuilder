@@ -19,10 +19,23 @@ def require_login():
 
 def check_csrf():
     """Validate the submitted CSRF token."""
-    if "csrf_token" not in request.form:
+    submitted_token = request.form.get("csrf_token")
+    session_token = session.get("csrf_token")
+
+    if not submitted_token or submitted_token != session_token:
         abort(403)
-    if request.form["csrf_token"] != session["csrf_token"]:
+
+def get_owned_deck(deck_id):
+    """Get a deck and verify that the current user owns it."""
+    deck = decks.get_deck(deck_id)
+
+    if not deck:
+        abort(404)
+
+    if deck["user_id"] != session["user_id"]:
         abort(403)
+
+    return deck
 
 @app.route("/")
 @app.route("/<int:page>")
@@ -160,13 +173,7 @@ def edit_deck(deck_id):
     """Display the deck editing form."""
     require_login()
 
-    deck = decks.get_deck(deck_id)
-
-    if not deck:
-        abort(404)
-
-    if deck["user_id"] != session["user_id"]:
-        abort(403)
+    deck = get_owned_deck(deck_id)
 
     if request.method == "GET":
         all_tags = decks.get_tags()
@@ -232,13 +239,7 @@ def remove_deck(deck_id):
     """Display the deck removal page."""
     require_login()
 
-    deck = decks.get_deck(deck_id)
-
-    if not deck:
-        abort(404)
-
-    if deck["user_id"] != session["user_id"]:
-        abort(403)
+    deck = get_owned_deck(deck_id)
 
     if request.method == "POST":
         check_csrf()
@@ -255,14 +256,7 @@ def edit_cards(deck_id):
     """Display the card management page."""
     require_login()
 
-    deck = decks.get_deck(deck_id)
-
-    if not deck:
-        abort(404)
-
-    if deck["user_id"] != session["user_id"]:
-        abort(403)
-
+    deck = get_owned_deck(deck_id)
     cards = decks.get_cards(deck_id)
 
     return render_template("edit_cards.html", deck=deck, cards=cards)
@@ -280,7 +274,7 @@ def add_card():
     errors = []
 
     if not deck_id.isdigit():
-        abort(403)
+        abort(400)
 
     if not card_name or len(card_name) > 100:
         errors.append("Card name must be between 1 and 100 characters!")
@@ -288,14 +282,8 @@ def add_card():
     if not quantity.isdigit() or int(quantity) < 1 or int(quantity) > 99:
         errors.append("Card quantity must be between 1 and 99!")
 
+    deck = get_owned_deck(deck_id)
     deck_id = int(deck_id)
-    deck = decks.get_deck(deck_id)
-
-    if not deck:
-        abort(404)
-
-    if deck["user_id"] != session["user_id"]:
-        abort(403)
 
     if errors:
         for error in errors:
@@ -330,23 +318,17 @@ def update_card():
     card_id = request.form["card_id"]
 
     if not deck_id.isdigit() or not card_id.isdigit():
-        abort(403)
+        abort(400)
 
     deck_id = int(deck_id)
     card_id = int(card_id)
 
-    deck = decks.get_deck(deck_id)
-    if not deck:
-        abort(404)
-
-    if deck["user_id"] != session["user_id"]:
-        abort(403)
-
+    deck = get_owned_deck(deck_id)
     cards = decks.get_cards(deck_id)
     if not any(card["id"] == card_id for card in cards):
         abort(404)
 
-    card_name = request.form["card_name"]
+    card_name = request.form["card_name"].strip()
     quantity = request.form["quantity"]
 
     errors = []
@@ -382,18 +364,12 @@ def remove_card():
     card_id = request.form["card_id"]
 
     if not deck_id.isdigit() or not card_id.isdigit():
-        abort(403)
+        abort(400)
 
     deck_id = int(deck_id)
     card_id = int(card_id)
 
-    deck = decks.get_deck(deck_id)
-
-    if not deck:
-        abort(404)
-
-    if deck["user_id"] != session["user_id"]:
-        abort(403)
+    deck = get_owned_deck(deck_id)
 
     cards = decks.get_cards(deck_id)
 
@@ -500,8 +476,8 @@ def create():
     if not username or len(username) < 3 or len(username) > 20:
         errors.append("Username must be between 3 and 20 characters!")
 
-    if not password1 or len(password1) < 8:
-        errors.append("Password must be at least 8 characters long!")
+    if not password1 or len(password1) < 8 or len(password1) > 128:
+        errors.append("Password must be between 8 and 128 characters long!")
 
     if password1 != password2:
         errors.append("Passwords do not match!")
@@ -525,7 +501,10 @@ def create():
 def login():
     """Display the login form."""
     if request.method == "GET":
+        if "csrf_token" not in session:
+            session["csrf_token"] = secrets.token_hex(16)
         return render_template("login.html")
+    check_csrf()
     username = request.form["username"].strip()
     password = request.form["password"].strip()
 
@@ -561,3 +540,24 @@ def logout():
 
     session.clear()
     return redirect("/")
+
+@app.errorhandler(403)
+def forbidden(error):
+    """Handle forbidden requests."""
+    return render_template("error.html", message="You don't have permission to access this page."), 403
+
+@app.errorhandler(404)
+def page_not_found(error):
+    """Handle requests for pages that don't exist."""
+    return render_template(
+        "error.html",
+        message="The page or resource you're looking for doesn't exist."
+    ), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    """Handle unexpected server errors."""
+    return render_template(
+        "error.html",
+        message="Something went wrong on our end. Please try again later."
+    ), 500
