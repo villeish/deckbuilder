@@ -38,3 +38,4 @@ CREATE TABLE comments (
 );
 
 CREATE INDEX idx_deck_comments ON comments (deck_id);
+CREATE INDEX idx_decks_user_id ON decks (user_id);
