@@ -495,10 +495,14 @@ def create():
         return render_template("register.html", username=username)
 
     try:
-        users.create_user(username, password1)
+        user_id = users.create_user(username, password1)
     except sqlite3.IntegrityError:
         flash("Username is already taken.")
         return render_template("register.html", username=username)
+
+    session["user_id"] = user_id
+    session["username"] = username
+    session["csrf_token"] = secrets.token_hex(16)
 
     flash("Account created successfully!")
     return redirect("/")
