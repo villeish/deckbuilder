@@ -52,10 +52,7 @@ def get_cards(deck_id):
     return db.query(sql, [deck_id])
 
 def remove_deck(deck_id):
-    """Delete a deck and its cards."""
-    sql = "DELETE FROM deck_cards WHERE deck_id = ?"
-    db.execute(sql, [deck_id])
-
+    """Delete a deck."""
     sql = "DELETE FROM decks WHERE id = ?"
     db.execute(sql, [deck_id])
 

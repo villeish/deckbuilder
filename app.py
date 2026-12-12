@@ -117,8 +117,8 @@ def create_deck():
     require_login()
     check_csrf()
 
-    name = request.form["name"].strip()
-    description = request.form["description"].strip()
+    name = request.form.get("name", "").strip()
+    description = request.form.get("description", "").strip()
     tag_ids = request.form.getlist("tags")
 
     all_tags = decks.get_tags()
@@ -189,8 +189,8 @@ def edit_deck(deck_id):
 
     check_csrf()
 
-    name = request.form["name"].strip()
-    description = request.form["description"].strip()
+    name = request.form.get("name", "").strip()
+    description = request.form.get("description", "").strip()
     tag_ids = request.form.getlist("tags")
 
     errors = []
@@ -267,9 +267,9 @@ def add_card():
     require_login()
     check_csrf()
 
-    deck_id = request.form["deck_id"]
-    card_name = request.form["card_name"].strip()
-    quantity = request.form["quantity"]
+    deck_id = request.form.get("deck_id", "")
+    card_name = request.form.get("card_name", "").strip()
+    quantity = request.form.get("quantity", "")
 
     errors = []
 
@@ -314,8 +314,8 @@ def update_card():
     require_login()
     check_csrf()
 
-    deck_id = request.form["deck_id"]
-    card_id = request.form["card_id"]
+    deck_id = request.form.get("deck_id", "")
+    card_id = request.form.get("card_id", "")
 
     if not deck_id.isdigit() or not card_id.isdigit():
         abort(400)
@@ -328,8 +328,8 @@ def update_card():
     if not any(card["id"] == card_id for card in cards):
         abort(404)
 
-    card_name = request.form["card_name"].strip()
-    quantity = request.form["quantity"]
+    card_name = request.form.get("card_name", "").strip()
+    quantity = request.form.get("quantity", "")
 
     errors = []
 
@@ -360,8 +360,8 @@ def remove_card():
     require_login()
     check_csrf()
 
-    deck_id = request.form["deck_id"]
-    card_id = request.form["card_id"]
+    deck_id = request.form.get("deck_id", "")
+    card_id = request.form.get("card_id", "")
 
     if not deck_id.isdigit() or not card_id.isdigit():
         abort(400)
@@ -386,7 +386,7 @@ def add_comment():
     require_login()
     check_csrf()
 
-    deck_id = request.form["deck_id"]
+    deck_id = request.form.get("deck_id", "")
 
     if not deck_id.isdigit():
         abort(403)
@@ -397,7 +397,7 @@ def add_comment():
     if not deck:
         abort(404)
 
-    content = request.form["content"].strip()
+    content = request.form.get("content", "").strip()
 
     errors = []
 
@@ -432,8 +432,8 @@ def remove_comment():
     require_login()
     check_csrf()
 
-    comment_id = request.form["comment_id"]
-    deck_id = request.form["deck_id"]
+    comment_id = request.form.get("comment_id", "")
+    deck_id = request.form.get("deck_id", "")
 
     if not comment_id.isdigit() or not deck_id.isdigit():
         abort(403)
@@ -467,9 +467,9 @@ def register():
 def create():
     """Create a user account."""
     check_csrf()
-    username = request.form["username"].strip()
-    password1 = request.form["password1"].strip()
-    password2 = request.form["password2"].strip()
+    username = request.form.get("username", "").strip()
+    password1 = request.form.get("password1", "").strip()
+    password2 = request.form.get("password2", "").strip()
 
     errors = []
 
@@ -505,8 +505,8 @@ def login():
             session["csrf_token"] = secrets.token_hex(16)
         return render_template("login.html")
     check_csrf()
-    username = request.form["username"].strip()
-    password = request.form["password"].strip()
+    username = request.form.get("username", "").strip()
+    password = request.form.get("password", "").strip()
 
     errors = []
 
