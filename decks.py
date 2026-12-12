@@ -1,4 +1,4 @@
-"""Operations for decks, cards and tags."""
+"""Operations for decks and tags."""
 import db
 
 
@@ -44,37 +44,10 @@ def deck_count():
     sql = "SELECT COUNT(*) FROM decks"
     return db.query(sql)[0][0]
 
-def get_cards(deck_id):
-    """Return all cards belonging to a deck."""
-    sql = """SELECT id, card_name, quantity
-             FROM deck_cards
-             WHERE deck_id = ?"""
-    return db.query(sql, [deck_id])
-
 def remove_deck(deck_id):
     """Delete a deck."""
     sql = "DELETE FROM decks WHERE id = ?"
     db.execute(sql, [deck_id])
-
-def add_card(deck_id, card_name, quantity):
-    """Add a card to a deck."""
-    sql = """SELECT id, quantity FROM deck_cards
-             WHERE deck_id = ? AND LOWER(card_name) = LOWER(?)"""
-    result = db.query(sql, [deck_id, card_name])
-
-    if result:
-        card_id = result[0]["id"]
-        new_quantity = result[0]["quantity"] + quantity
-
-        if new_quantity > 99:
-            return False
-
-        update_card_quantity(card_id, new_quantity)
-        return True
-    sql = """INSERT INTO deck_cards (deck_id, card_name, quantity)
-             VALUES (?, ?, ?)"""
-    db.execute(sql, [deck_id, card_name, quantity])
-    return True
 
 def update_deck(deck_id, name, description):
     """Update a deck's name and description."""
@@ -82,24 +55,6 @@ def update_deck(deck_id, name, description):
                               description = ?
                           WHERE id = ?"""
     db.execute(sql, [name, description, deck_id])
-
-def update_card(card_id, card_name, quantity):
-    """Update a card's name and quantity."""
-    sql = """UPDATE deck_cards
-             SET card_name = ?, quantity = ?
-             WHERE id = ?"""
-    db.execute(sql, [card_name, quantity, card_id])
-
-def update_card_quantity(card_id, quantity):
-    """Update a card's quantity."""
-    sql = """UPDATE deck_cards SET quantity = ?
-             WHERE id = ?"""
-    db.execute(sql, [quantity, card_id])
-
-def remove_card(card_id):
-    """Delete a card from a deck."""
-    sql = "DELETE FROM deck_cards WHERE id = ?"
-    db.execute(sql, [card_id])
 
 def find_decks(query, tag_ids, page, page_size):
     """Search decks by name, description and tags."""

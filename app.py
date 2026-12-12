@@ -7,6 +7,7 @@ from flask import redirect, render_template, request, session, flash, abort
 import config
 import users
 import decks
+import cards
 import comments as comments_db
 
 app = Flask(__name__)
@@ -162,11 +163,17 @@ def show_deck(deck_id):
     if not deck:
         abort(404)
 
-    cards = decks.get_cards(deck_id)
+    deck_cards = cards.get_cards(deck_id)
     tags = decks.get_deck_tags(deck_id)
     comments = comments_db.get_comments(deck_id)
 
-    return render_template("show_deck.html", deck=deck, cards=cards, tags=tags, comments=comments)
+    return render_template(
+        "show_deck.html",
+        deck=deck,
+        cards=deck_cards,
+        tags=tags,
+        comments=comments
+    )
 
 @app.route("/edit_deck/<int:deck_id>", methods=["GET", "POST"])
 def edit_deck(deck_id):
@@ -257,9 +264,9 @@ def edit_cards(deck_id):
     require_login()
 
     deck = get_owned_deck(deck_id)
-    cards = decks.get_cards(deck_id)
+    deck_cards = cards.get_cards(deck_id)
 
-    return render_template("edit_cards.html", deck=deck, cards=cards)
+    return render_template("edit_cards.html", deck=deck, cards=deck_cards)
 
 @app.route("/add_card", methods=["POST"])
 def add_card():
@@ -288,20 +295,20 @@ def add_card():
     if errors:
         for error in errors:
             flash(error)
-        cards = decks.get_cards(deck_id)
+        deck_cards = cards.get_cards(deck_id)
         return render_template("edit_cards.html",
                                deck=deck,
-                               cards=cards,
+                               cards=deck_cards,
                                new_card_name=card_name,
                                new_quantity=quantity
                                )
 
-    if not decks.add_card(deck_id, card_name, int(quantity)):
+    if not cards.add_card(deck_id, card_name, int(quantity)):
         flash("A deck cannot contain more than 99 copies of a card.")
-        cards = decks.get_cards(deck_id)
+        deck_cards = cards.get_cards(deck_id)
         return render_template("edit_cards.html",
                                deck=deck,
-                               cards=cards,
+                               cards=deck_cards,
                                new_card_name=card_name,
                                new_quantity=quantity
                                )
@@ -324,8 +331,8 @@ def update_card():
     card_id = int(card_id)
 
     deck = get_owned_deck(deck_id)
-    cards = decks.get_cards(deck_id)
-    if not any(card["id"] == card_id for card in cards):
+    deck_cards = cards.get_cards(deck_id)
+    if not any(card["id"] == card_id for card in deck_cards):
         abort(404)
 
     card_name = request.form.get("card_name", "").strip()
@@ -344,13 +351,13 @@ def update_card():
             flash(error)
         return render_template("edit_cards.html",
                                deck=deck,
-                               cards=cards,
+                               cards=deck_cards,
                                edited_card_id=card_id,
                                edited_card_name=card_name,
                                edited_quantity=quantity
                                )
 
-    decks.update_card(card_id, card_name, int(quantity))
+    cards.update_card(card_id, card_name, int(quantity))
 
     return redirect("/edit_cards/" + str(deck_id))
 
@@ -369,14 +376,14 @@ def remove_card():
     deck_id = int(deck_id)
     card_id = int(card_id)
 
-    deck = get_owned_deck(deck_id)
+    get_owned_deck(deck_id)
 
-    cards = decks.get_cards(deck_id)
+    deck_cards = cards.get_cards(deck_id)
 
-    if not any(card["id"] == card_id for card in cards):
+    if not any(card["id"] == card_id for card in deck_cards):
         abort(404)
 
-    decks.remove_card(card_id)
+    cards.remove_card(card_id)
 
     return redirect("/edit_cards/" + str(deck_id))
 
@@ -411,12 +418,12 @@ def add_comment():
         for error in errors:
             flash(error)
 
-        cards = decks.get_cards(deck_id)
+        deck_cards = cards.get_cards(deck_id)
         tags = decks.get_deck_tags(deck_id)
         all_comments = comments_db.get_comments(deck_id)
         return render_template("show_deck.html",
                                deck=deck,
-                               cards=cards,
+                               cards=deck_cards,
                                tags=tags,
                                comments=all_comments,
                                comment_content=content
@@ -542,12 +549,15 @@ def logout():
     return redirect("/")
 
 @app.errorhandler(403)
-def forbidden(error):
+def forbidden(_error):
     """Handle forbidden requests."""
-    return render_template("error.html", message="You don't have permission to access this page."), 403
+    return render_template(
+        "error.html", 
+        message="You don't have permission to access this page."
+    ), 403
 
 @app.errorhandler(404)
-def page_not_found(error):
+def page_not_found(_error):
     """Handle requests for pages that don't exist."""
     return render_template(
         "error.html",
@@ -555,7 +565,7 @@ def page_not_found(error):
     ), 404
 
 @app.errorhandler(500)
-def internal_error(error):
+def internal_error(_error):
     """Handle unexpected server errors."""
     return render_template(
         "error.html",
