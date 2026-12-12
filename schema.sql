@@ -8,7 +8,7 @@ CREATE TABLE decks (
     id INTEGER PRIMARY KEY,
     name TEXT,
     description TEXT,
-    user_id INTEGER REFERENCES users
+    user_id INTEGER REFERENCES users(id)
 );
 
 CREATE TABLE deck_cards (
@@ -33,7 +33,7 @@ CREATE TABLE comments (
     id INTEGER PRIMARY KEY,
     content TEXT,
     sent_at TEXT,
-    user_id INTEGER REFERENCES users,
+    user_id INTEGER REFERENCES users(id),
     deck_id INTEGER REFERENCES decks(id) ON DELETE CASCADE
 );
 

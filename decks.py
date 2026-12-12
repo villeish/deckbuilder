@@ -19,9 +19,9 @@ def get_decks(page, page_size):
                     decks.description,
                     users.id user_id,
                     users.username
-             FROM decks JOIN users ON decks.user_id = users.id
-             ORDER BY decks.id DESC
-             LIMIT ? OFFSET ?"""
+            FROM decks JOIN users ON decks.user_id = users.id
+            ORDER BY decks.id DESC
+            LIMIT ? OFFSET ?"""
     limit = page_size
     offset = page_size * (page - 1)
     return db.query(sql, [limit, offset])
@@ -33,9 +33,8 @@ def get_deck(deck_id):
                     decks.description,
                     users.id user_id,
                     users.username
-             FROM decks, users
-             WHERE decks.user_id = users.id AND
-                   decks.id = ?"""
+            FROM decks JOIN users ON decks.user_id = users.id
+            WHERE decks.id = ?"""
     result = db.query(sql, [deck_id])
     return result[0] if result else None
 

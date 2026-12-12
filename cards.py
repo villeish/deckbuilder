@@ -24,6 +24,7 @@ def add_card(deck_id, card_name, quantity):
 
         update_card_quantity(card_id, new_quantity)
         return True
+
     sql = """INSERT INTO deck_cards (deck_id, card_name, quantity)
              VALUES (?, ?, ?)"""
     db.execute(sql, [deck_id, card_name, quantity])

@@ -5,14 +5,13 @@ import db
 def get_comments(deck_id):
     """Return all comments belonging to a deck."""
     sql = """SELECT comments.id,
-                    comments.content,
-                    comments.sent_at,
-                    comments.user_id,
-                    users.username
-             FROM comments, users
-             WHERE comments.user_id = users.id AND
-                   comments.deck_id = ?
-             ORDER BY comments.id DESC"""
+                comments.content,
+                comments.sent_at,
+                comments.user_id,
+                users.username
+         FROM comments JOIN users ON comments.user_id = users.id
+         WHERE comments.deck_id = ?
+         ORDER BY comments.id DESC"""
     return db.query(sql, [deck_id])
 
 def get_comment(comment_id):

@@ -120,7 +120,7 @@ def create_deck():
 
     name = request.form.get("name", "").strip()
     description = request.form.get("description", "").strip()
-    tag_ids = request.form.getlist("tags")
+    tag_ids = list(dict.fromkeys(request.form.getlist("tags")))
 
     all_tags = decks.get_tags()
     valid_tag_ids = [str(tag["id"]) for tag in all_tags]
@@ -198,7 +198,7 @@ def edit_deck(deck_id):
 
     name = request.form.get("name", "").strip()
     description = request.form.get("description", "").strip()
-    tag_ids = request.form.getlist("tags")
+    tag_ids = list(dict.fromkeys(request.form.getlist("tags")))
 
     errors = []
 
@@ -396,7 +396,7 @@ def add_comment():
     deck_id = request.form.get("deck_id", "")
 
     if not deck_id.isdigit():
-        abort(403)
+        abort(400)
 
     deck_id = int(deck_id)
     deck = decks.get_deck(deck_id)
@@ -443,7 +443,7 @@ def remove_comment():
     deck_id = request.form.get("deck_id", "")
 
     if not comment_id.isdigit() or not deck_id.isdigit():
-        abort(403)
+        abort(400)
 
     comment_id = int(comment_id)
     deck_id = int(deck_id)
