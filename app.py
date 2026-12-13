@@ -466,6 +466,9 @@ def remove_comment():
 @app.route("/register")
 def register():
     """Display the user registration form."""
+    if session.get("user_id"):
+        return redirect("/")
+
     if "csrf_token" not in session:
         session["csrf_token"] = secrets.token_hex(16)
     return render_template("register.html")
