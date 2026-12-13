@@ -98,12 +98,37 @@ nav form {
     margin: 0;
 }
 
+nav button {
+    background: none;
+    color: #c6a45a;
+    border: none;
+    padding: 0;
+    font: inherit;
+}
+
+nav button:hover {
+    background: none;
+    color: #e4c77e;
+}
+
 /* Main content */
 
 main {
     max-width: 1100px;
     margin: 35px auto;
     padding: 0 25px;
+}
+
+fieldset {
+    border: 1px solid #514638;
+    border-radius: 6px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+legend {
+    color: #e4c77e;
+    padding: 0 8px;
 }
 
 /* Links */
@@ -159,6 +184,10 @@ select {
     border-radius: 5px;
     padding: 9px 10px;
     font: inherit;
+}
+
+input[type="number"] {
+    width: 100px;
 }
 
 input:focus,
@@ -409,9 +438,9 @@ input[type="checkbox"] {
 
 .card-list li {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
-    gap: 15px;
+    gap: 20px;
     padding: 10px 12px;
     border-bottom: 1px solid #514638;
 }
@@ -465,6 +494,10 @@ input[type="checkbox"] {
     resize: vertical;
 }
 
-.comment-content {
-    white-space: pre-line;
+/* Error page */
+
+.error-icon {
+    font-size: 3rem;
+    color: #c6a45a;
+    margin-bottom: 10px;
 }
