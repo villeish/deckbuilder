@@ -53,7 +53,7 @@
     <div class="comment-list">
       {% for comment in comments %}
         <article class="comment">
-          <p>{{ comment.content }}</p>
+          <p class="comment-content">{{ comment.content }}</p>
 
           <small>
             By <a href="/user/{{ comment.user_id }}">{{ comment.username }}</a>

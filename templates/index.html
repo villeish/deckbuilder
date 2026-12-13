@@ -40,22 +40,26 @@
   </form>
 </div>
 
-<div class="deck-list">
-  {% for deck in decks %}
-    <div class="deck">
-      <h3>
-        <a href="/deck/{{ deck.id }}">{{ deck.name }}</a>
-      </h3>
+{% if decks %}
+  <div class="deck-list">
+    {% for deck in decks %}
+      <div class="deck">
+        <h3>
+          <a href="/deck/{{ deck.id }}">{{ deck.name }}</a>
+        </h3>
 
-      <p class="deck-creator">
-        Created by:
-        <a href="/user/{{ deck.user_id }}">{{ deck.username }}</a>
-      </p>
+        <p class="deck-creator">
+          Created by:
+          <a href="/user/{{ deck.user_id }}">{{ deck.username }}</a>
+        </p>
 
-      <p class="deck-description">{{ deck.description }}</p>
-    </div>
-  {% endfor %}
-</div>
+        <p class="deck-description">{{ deck.description }}</p>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No decks found.</p>
+{% endif %}
 
 {% if page_count > 1 %}
     <div class="pagination">

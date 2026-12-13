@@ -23,7 +23,8 @@
       <p>
         <label for="quantity_{{ card.id }}">Quantity:</label>
         <input type="number" name="quantity" id="quantity_{{ card.id }}"
-               value="{{ edited_quantity if edited_card_id == card.id else card.quantity }}" />
+               value="{{ edited_quantity if edited_card_id == card.id else card.quantity }}"
+               min="1" max="99" />
       </p>
 
       <input type="hidden" name="card_id" value="{{ card.id }}" />
@@ -53,7 +54,8 @@
 
   <p>
     <label for="quantity">Quantity:</label> <br />
-    <input type="number" name="quantity" id="quantity" value="{{ new_quantity }}" />
+    <input type="number" name="quantity" id="quantity" 
+           value="{{ new_quantity }}" min="1" max="99" />
   </p>
 
   <input type="hidden" name="deck_id" value="{{ deck.id }}" />
